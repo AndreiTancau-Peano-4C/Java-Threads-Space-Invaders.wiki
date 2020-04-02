@@ -1,0 +1,8 @@
+
+* Space Invaders : Lezione 1 (Intro con animazione)
+** *Introduzione:Creazione della finestra e del Canvas*
+La classe SpaceInvaders si occuperà di mostrare tutti gli elementi del gioco. Questa classe oltre a contenere il main, estende la *classe JFrame* che contiene i metodi per poter creare l'interfaccia grafica(GUI) ovvero la finestra. Nel costruttore potremmo dichiarare le impostazioni e gli elementi che andranno esposti. 
+
+Per poter interagire con la finestra in modo che abbia effetto nel programma in esecuzione è necessario dare ai comandi delle istruzioni. Ad esempio per far si che la fine del processo coincida con aver premuto "x" è neccessario inserire nel *costruttore : this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);*
+
+Infine alla *classe Space* viene fatta estendere la **classe Canvas ovvero "tela".
