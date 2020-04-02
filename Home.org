@@ -1,8 +1,29 @@
 
-* Space Invaders : Lezione 1 (Intro con animazione)
+* *Space Invaders : Lezione 1 (Intro con animazione)*
 ** *Introduzione:Creazione della finestra e del Canvas*
 La classe SpaceInvaders si occuperà di mostrare tutti gli elementi del gioco. Questa classe oltre a contenere il main, estende la *classe JFrame* che contiene i metodi per poter creare l'interfaccia grafica(GUI) ovvero la finestra. Nel costruttore potremmo dichiarare le impostazioni e gli elementi che andranno esposti. 
 
 Per poter interagire con la finestra in modo che abbia effetto nel programma in esecuzione è necessario dare ai comandi delle istruzioni. Ad esempio per far si che la fine del processo coincida con aver premuto "x" è neccessario inserire nel *costruttore : this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);*
 
-Infine alla *classe Space* viene fatta estendere la **classe Canvas ovvero "tela".
+Infine alla *classe Space* viene fatta estendere la *classe Canvas* ovvero "tela". Come dice anche il nome questa classe mette a disposizione dei metodi per "disegnare" nella finestra che verrà visualizzata.
+
+** *Step 1: Schermata statica di introduzione*
+Ogni gioco che si rispetti ha un intro durante il caricamento dove viene mostrato il nome e il produttore.
+Per fare ciò creiamo un classe di nome *intro* che estende *Space*. Space contiene tutti i metodi della classe *Canvas* che quindi potremmo utilizzare. Utilizzando un *@Override* sovrascriveremo il *metodo paint()* che riceve come parametro un oggetto di tipo *Graphics(g)*. con questo oggetto potremmo aggiungere testi cambiare font, dimensione, colore del testo che vorremmo inserire.
+
+Nel costruttore di SpaceInvaders dichiariamo un oggetto di tipo intro. Utilizzando *"this.add()"* lo aggiungiamo alla finestra e con *setVisible(true)* rendiamo visibile la finestra.
+
+** *Step 2: Schermata di introduzione più interessante*
+Dato che in un gioco tutte le sequenze sono dinamiche rendiamo l'introduzione più attraente. Il metodo *paint()* dovrà essere eseguito più volte modificando le coordinate del testo e dove verranno inserite.
+
+Nella *classe Intro* dichiariamo una variabile i che utilizzeremo come contatore. Nel metodo *run* inseriremo un *ciclo for* che richiama il metodo *repaint()*(semplicemente richiama paint) diamo a i il valore abbastanza alto per modificare la posizione del testo. Assegnamo alle coordinate del testo e alla dimensione *"+i"* in modo che ritornino al punto di partenza. Per modificare la velocità di scorriemento inseriamo nel ciclo un *"thread.sleep(10)"*.
+
+Osserveremo un fastidioso sfarffalio.
+** *Step 3: Eliminazione dello sfrafallio*
+Questo Sfarffalio è dovuto ad un problema di sincronizzazione tra la finestra e il canvas non sono sincronizzate. Per eliminare il problema creeremo un altro canvas. Uno su cui costruire la nuova immagine e l'altro che visualizzi la schermata dello schermo. L'animazione in questo modo diventerà più fluida.
+
+Canvas mette a disposizione una funzionalità chiamata *BufferStrategy* che svolge questo metodo. Creiamo un oggetto di tipo *BufferStrategy*.
+
+Nel metodo *run()* dichiarimo *strategy = getBufferStrategy(2)* e *Graphics2D g = (Graphics2D) strategy.getDrawGraphics()*: Creiamo due *buffer* che conterrà ognuno un immagine.
+
+Nel metodo *paint()* aggiungiamo *Graphics2D g = (Graphics2D) strategy.getDrawGraphics()"* per inserire l'immagine nel buffer. Dopo le istruzione si inserisce *g.dispose()* che rilascia le risorse dell'immagine e *strategy.show* per mostrare l'immagine.
