@@ -20,7 +20,7 @@ Nella *classe Intro* dichiariamo una variabile i che utilizzeremo come contatore
 
 Osserveremo un fastidioso sfarffalio.
 ** *Step 3: Eliminazione dello sfrafallio*
-Questo Sfarffalio è dovuto ad un problema di sincronizzazione tra la finestra e il canvas non sono sincronizzate. Per eliminare il problema creeremo un altro canvas. Uno su cui costruire la nuova immagine e l'altro che visualizzi la schermata dello schermo. L'animazione in questo modo diventerà più fluida.
+Questo Sfarffalio è dovuto ad un problema di sincronizzazione tra la finestra e il canvas. Per eliminare il problema creeremo un altro canvas. Uno su cui costruire la nuova immagine e l'altro che visualizzi la schermata dello schermo. L'animazione in questo modo diventerà più fluida.
 
 Canvas mette a disposizione una funzionalità chiamata *BufferStrategy* che svolge questo metodo. Creiamo un oggetto di tipo *BufferStrategy*.
 
